@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional portfolio showcasing design and development work. Fully accessible with WCAG AA compliance and semantic HTML5 structure.">
+<meta name="keywords" content="portfolio, design, development, web accessibility, WCAG">
+<meta name="author" content="Your Name">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Professional Portfolio">
+<meta property="og:description" content="Showcase of design and development projects with modern semantic HTML and WCAG accessibility.">
+<meta property="og:type" content="website">
+<title>Alex Chen - Professional Portfolio | Web Design & Development</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #185FA5;
+  --color-primary-dark: #042C53;
+  --color-accent: #0F6E56;
+  --color-text-primary: #2C2C2A;
+  --color-text-secondary: #5F5E5A;
+  --color-background: #FFFFFF;
+  --color-background-secondary: #F1EFE8;
+  --color-border: #D3D1C7;
+  --color-success: #3B6D11;
+  --color-error: #A32D2D;
+  --color-focus: #378ADD;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: #F1EFE8;
+    --color-text-secondary: #B4B2A9;
+    --color-background: #2C2C2A;
+    --color-background-secondary: #444441;
+    --color-border: #5F5E5A;
+    --color-primary: #85B7EB;
+    --color-primary-dark: #B5D4F4;
+    --color-accent: #5DCAA5;
+  }
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  font-weight: 500;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0;
+  background-color: var(--color-background);
+}
+
+/* Header and Navigation */
+header {
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1.5rem 0 1rem 0;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.75rem 0;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  gap: 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: block;
+  padding: 0.75rem 1.25rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--color-background-secondary);
+  outline: none;
+}
+
+nav a:focus {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+
+nav a[aria-current="page"] {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* Main content */
+main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Page sections */
+section {
+  margin-bottom: 3rem;
+}
+
+article {
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+article h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+/* Project grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.project-card {
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  outline: none;
+}
+
+.project-card h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tag {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Forms */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 600px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+label .required {
+  color: var(--color-error);
+  margin-left: 0.25rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* Form validation */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.error-message {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: none;
+}
+
+.form-group.error input,
+.form-group.error textarea,
+.form-group.error select {
+  border-color: var(--color-error);
+  background-color: rgba(163, 45, 45, 0.05);
+}
+
+.form-group.error .error-message {
+  display: block;
+}
+
+.success-message {
+  color: var(--color-success);
+  background-color: rgba(59, 109, 17, 0.1);
+  border: 1px solid var(--color-success);
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.success-message.show {
+  display: block;
+}
+
+/* Buttons */
+button,
+.btn {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  align-self: flex-start;
+}
+
+button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+button:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-background-secondary);
+  border-top: 1px solid var(--color-border);
+  padding: 2rem;
+  margin-top: auto;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.5rem 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+a:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Accessibility: High contrast mode support */
+@media (prefers-contrast: more) {
+  input:focus,
+  textarea:focus,
+  select:focus {
+    box-shadow: 0 0 0 4px var(--color-focus);
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  nav a {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  main {
+    padding: 1rem;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="header-content">
+    <h1>Alex Chen</h1>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="#" data-page="home" aria-current="page">Home</a></li>
+        <li><a href="#" data-page="about">About</a></li>
+        <li><a href="#" data-page="portfolio">Portfolio</a></li>
+        <li><a href="#" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" role="main" tabindex="-1">
+  <!-- Home Page -->
+  <div id="home-page" class="page">
+    <section>
+      <h2>Welcome</h2>
+      <p>I'm a web designer and developer specializing in creating accessible, user-centered digital experiences. With a passion for semantic HTML5 and WCAG compliance, I build websites that work beautifully for everyone.</p>
+    </section>
+
+    <section>
+      <h2>Featured Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3>E-commerce Platform</h3>
+          <p>A fully accessible online store with semantic HTML5 structure and ARIA landmarks. Implemented keyboard navigation and screen reader optimization.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">WCAG AA</span>
+            <span class="tag">Accessibility</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Documentation Site</h3>
+          <p>Technical documentation platform with accessible search, proper heading hierarchy, and comprehensive ARIA labels for complex components.</p>
+          <div class="tags">
+            <span class="tag">Semantic HTML</span>
+            <span class="tag">SEO</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Dashboard Application</h3>
+          <p>Data visualization dashboard with accessible charts, keyboard navigation, and screen reader announcements for dynamic content updates.</p>
+          <div class="tags">
+            <span class="tag">ARIA Live</span>
+            <span class="tag">Charts</span>
+            <span class="tag">Interactive</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- About Page -->
+  <div id="about-page" class="page" style="display: none;">
+    <section>
+      <h2>About Me</h2>
+      <p>I'm passionate about building digital experiences that are inclusive and accessible to everyone. My approach combines modern web standards with best practices in UX design.</p>
+    </section>
+
+    <section>
+      <h2>Skills & Expertise</h2>
+      <article>
+        <h3>Frontend Development</h3>
+        <p>Semantic HTML5, CSS3, JavaScript, Responsive Design, Web Accessibility (WCAG 2.1 AA/AAA), Screen Reader Testing</p>
+      </article>
+      <article>
+        <h3>Accessibility Auditing</h3>
+        <p>Lighthouse Audits, Axe Testing, NVDA/JAWS Screen Reader Testing, Color Contrast Analysis, Keyboard Navigation Testing</p>
+      </article>
+      <article>
+        <h3>SEO Optimization</h3>
+        <p>Meta Tags, Schema Markup, Semantic HTML Structure, Open Graph Implementation, XML Sitemaps, Mobile Optimization</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul style="margin: 1rem 0 0 1.5rem;">
+        <li>IAAP CPACC - Certified Professional in Accessibility Core Competencies</li>
+        <li>Google UX Design Certificate</li>
+        <li>Responsive Web Design by FreeCodeCamp</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Portfolio Page -->
+  <div id="portfolio-page" class="page" style="display: none;">
+    <section>
+      <h2>Portfolio</h2>
+      <p>Here's a selection of projects I've worked on, all built with accessibility as a core principle from day one.</p>
+    </section>
+
+    <section>
+      <h2>Recent Projects</h2>
+      <article>
+        <h3>Municipal Services Website</h3>
+        <p><strong>Challenge:</strong> Redesign a government website to meet WCAG 2.1 AA standards while improving user experience for citizens of all abilities.</p>
+        <p><strong>Solution:</strong> Implemented semantic HTML5 structure, added comprehensive ARIA labels, ensured keyboard navigation, and achieved 100% Lighthouse Accessibility score.</p>
+        <p><strong>Result:</strong> 45% increase in accessibility compliance, positive feedback from users with disabilities.</p>
+        <div class="tags">
+          <span class="tag">WCAG 2.1 AA</span>
+          <span class="tag">Government</span>
+          <span class="tag">Inclusive Design</span>
+        </div>
+      </article>
+
+      <article>
+        <h3>Healthcare Patient Portal</h3>
+        <p><strong>Challenge:</strong> Create an accessible patient portal for accessing medical records and scheduling appointments.</p>
+        <p><strong>Solution:</strong> Built with semantic HTML5, implemented ARIA live regions for form validation feedback, and ensured all interactive components work with keyboard only.</p>
+        <p><strong>Result:</strong> 98% Lighthouse Accessibility score, HIPAA compliant implementation.</p>
+        <div class="tags">
+          <span class="tag">Healthcare</span>
+          <span class="tag">HIPAA</span>
+          <span class="tag">Forms</span>
+        </div>
+      </article>
+
+      <article>
+        <h3>Educational Learning Platform</h3>
+        <p><strong>Challenge:</strong> Design an online learning platform accessible to students with various disabilities.</p>
+        <p><strong>Solution:</strong> Created comprehensive accessible video players, transcript support, proper heading hierarchy, and color contrast compliant design.</p>
+        <p><strong>Result:</strong> 100% WCAG 2.1 AA compliance, serving 5000+ students with diverse accessibility needs.</p>
+        <div class="tags">
+          <span class="tag">Education</span>
+          <span class="tag">Video Accessibility</span>
+          <span class="tag">Learning</span>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Contact Page -->
+  <div id="contact-page" class="page" style="display: none;">
+    <section>
+      <h2>Get In Touch</h2>
+      <p>I'd love to hear about your project and how I can help. Whether you need accessibility auditing, semantic HTML implementation, or SEO optimization, reach out!</p>
+    </section>
+
+    <section>
+      <form id="contact-form" novalidate aria-label="Contact form">
+        <div class="success-message" id="success-message" role="alert">
+          <strong>Thank you!</strong> Your message has been sent successfully. I'll get back to you within 24 hours.
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full Name <span class="required" aria-label="required">*</span></label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            required 
+            aria-required="true"
+            aria-describedby="name-error"
+            placeholder="Enter your full name"
+          >
+          <span id="name-error" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span class="required" aria-label="required">*</span></label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            required 
+            aria-required="true"
+            aria-describedby="email-error"
+            placeholder="your@email.com"
+          >
+          <span id="email-error" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone"
+            aria-describedby="phone-hint"
+            placeholder="+1 (555) 123-4567"
+          >
+          <span id="phone-hint" style="font-size: 0.875rem; color: var(--color-text-secondary);">Optional: Include country code</span>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject <span class="required" aria-label="required">*</span></label>
+          <select 
+            id="subject" 
+            name="subject" 
+            required 
+            aria-required="true"
+            aria-describedby="subject-error"
+          >
+            <option value="">Select a subject</option>
+            <option value="accessibility-audit">Accessibility Audit</option>
+            <option value="development">Web Development</option>
+            <option value="seo">SEO Optimization</option>
+            <option value="consultation">General Consultation</option>
+            <option value="other">Other</option>
+          </select>
+          <span id="subject-error" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message <span class="required" aria-label="required">*</span></label>
+          <textarea 
+            id="message" 
+            name="message" 
+            required 
+            aria-required="true"
+            aria-describedby="message-error message-hint"
+            placeholder="Tell me about your project and accessibility needs..."
+          ></textarea>
+          <span id="message-hint" style="font-size: 0.875rem; color: var(--color-text-secondary);">Minimum 10 characters</span>
+          <span id="message-error" class="error-message"></span>
+        </div>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <section style="margin-top: 3rem;">
+        <h3>Other Ways to Connect</h3>
+        <p>Email: <a href="mailto:hello@alexchen.dev">hello@alexchen.dev</a></p>
+        <p>LinkedIn: <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="sr-only">(opens in new window)</span></a></p>
+        <p>GitHub: <a href="https://github.com" target="_blank" rel="noopener noreferrer">View my repositories <span class="sr-only">(opens in new window)</span></a></p>
+      </section>
+    </section>
+  </div>
+</main>
+
+<footer role="contentinfo">
+  <p>&copy; 2024 Alex Chen. All rights reserved.</p>
+  <p>Built with semantic HTML5 and WCAG 2.1 AA compliance.</p>
+  <nav aria-label="Footer navigation">
+    <p>
+      <a href="#" onclick="navigateTo('home'); return false;">Home</a> | 
+      <a href="#" onclick="navigateTo('about'); return false;">About</a> | 
+      <a href="#" onclick="navigateTo('portfolio'); return false;">Portfolio</a> | 
+      <a href="#" onclick="navigateTo('contact'); return false;">Contact</a>
+    </p>
+  </nav>
+</footer>
+
+<script>
+// Navigation functionality
+function navigateTo(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  
+  // Show selected page
+  const selectedPage = document.getElementById(page + '-page');
+  if (selectedPage) {
+    selectedPage.style.display = 'block';
+    
+    // Update nav aria-current
+    document.querySelectorAll('nav a').forEach(link => {
+      link.removeAttribute('aria-current');
+    });
+    document.querySelector(`nav a[data-page="${page}"]`).setAttribute('aria-current', 'page');
+    
+    // Focus on main content
+    document.getElementById('main-content').focus();
+    window.scrollTo(0, 0);
+  }
+}
+
+// Navigation click handlers
+document.querySelectorAll('nav a[data-page]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigateTo(link.dataset.page);
+  });
+});
+
+// Form validation
+const contactForm = document.getElementById('contact-form');
+const successMessage = document.getElementById('success-message');
+
+const validationRules = {
+  name: {
+    validate: (value) => value.trim().length >= 2,
+    error: 'Name must be at least 2 characters long'
+  },
+  email: {
+    validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+    error: 'Please enter a valid email address'
+  },
+  subject: {
+    validate: (value) => value !== '',
+    error: 'Please select a subject'
+  },
+  message: {
+    validate: (value) => value.trim().length >= 10,
+    error: 'Message must be at least 10 characters long'
+  }
+};
+
+function validateForm() {
+  let isValid = true;
+  
+  Object.keys(validationRules).forEach(fieldName => {
+    const field = document.getElementById(fieldName);
+    const rule = validationRules[fieldName];
+    const formGroup = field.closest('.form-group');
+    const errorSpan = document.getElementById(fieldName + '-error');
+    
+    if (!rule.validate(field.value)) {
+      isValid = false;
+      formGroup.classList.add('error');
+      errorSpan.textContent = rule.error;
+    } else {
+      formGroup.classList.remove('error');
+      errorSpan.textContent = '';
+    }
+  });
+  
+  return isValid;
+}
+
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  if (validateForm()) {
+    // Success
+    successMessage.classList.add('show');
+    contactForm.reset();
+    
+    // Clear form after 5 seconds and hide message
+    setTimeout(() => {
+      successMessage.classList.remove('show');
+    }, 5000);
+  } else {
+    // Focus on first error field
+    const firstError = document.querySelector('.form-group.error input, .form-group.error select, .form-group.error textarea');
+    if (firstError) {
+      firstError.focus();
+    }
+  }
+});
+
+// Handle real-time validation feedback
+document.querySelectorAll('#contact-form input, #contact-form textarea, #contact-form select').forEach(field => {
+  field.addEventListener('blur', () => {
+    const fieldName = field.id;
+    if (validationRules[fieldName]) {
+      const rule = validationRules[fieldName];
+      const formGroup = field.closest('.form-group');
+      const errorSpan = document.getElementById(fieldName + '-error');
+      
+      if (field.value && !rule.validate(field.value)) {
+        formGroup.classList.add('error');
+        errorSpan.textContent = rule.error;
+      } else {
+        formGroup.classList.remove('error');
+        errorSpan.textContent = '';
+      }
+    }
+  });
+});
+
+// Keyboard accessibility for pages
+document.addEventListener('keydown', (e) => {
+  // Alt + 1 = Go to Home
+  if (e.altKey && e.key === '1') {
+    e.preventDefault();
+    navigateTo('home');
+  }
+  // Alt + 2 = Go to About
+  if (e.altKey && e.key === '2') {
+    e.preventDefault();
+    navigateTo('about');
+  }
+  // Alt + 3 = Go to Portfolio
+  if (e.altKey && e.key === '3') {
+    e.preventDefault();
+    navigateTo('portfolio');
+  }
+  // Alt + 4 = Go to Contact
+  if (e.altKey && e.key === '4') {
+    e.preventDefault();
+    navigateTo('contact');
+  }
+});
+</script>
+</body>
+</html>
